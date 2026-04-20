@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+  BigPlanetarium — planets.html
+  Description: Overview page listing all 8 planets of our Solar System.
+  Accessibility: Semantic HTML5, descriptive alt text, ARIA landmarks,
+  keyboard navigation, accessible data table with caption and scope.
+
+  AI assistance was used to help structure an initial version of this page. 
+  Final code was reviewed and modified during development.
+-->
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Planets — BigPlanetarium</title>
+  <meta name="description" content="Explore all 8 planets of our Solar System — from Mercury to Neptune. Discover key facts and learn more." />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .planet-table-wrapper {
+      overflow-x: auto;
+      margin: 2rem 0;
+      border-radius: var(--radius);
+      border: 1px solid rgba(79, 195, 247, 0.15);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--bg-card);
+      font-size: 0.95rem;
+    }
+    table caption {
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      padding: 1rem;
+      text-align: left;
+      letter-spacing: 0.05em;
+    }
+    thead th {
+      background: rgba(79, 195, 247, 0.08);
+      color: var(--accent-blue);
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 1rem 1.2rem;
+      text-align: left;
+      border-bottom: 1px solid rgba(79, 195, 247, 0.2);
+    }
+    tbody tr {
+      border-bottom: 1px solid rgba(79, 195, 247, 0.07);
+      transition: background var(--transition);
+    }
+    tbody tr:hover { background: rgba(79, 195, 247, 0.05); }
+    tbody tr:last-child { border-bottom: none; }
+    tbody td {
+      padding: 1rem 1.2rem;
+      color: var(--text-secondary);
+      vertical-align: middle;
+    }
+    .planet-name-cell {
+      font-weight: 600;
+      color: var(--text-primary);
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+    }
+    .planet-emoji { font-size: 1.4rem; margin-right: 0.6rem; }
+    .type-badge {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-family: var(--font-display);
+    }
+    .type-rocky { background: rgba(244, 67, 54, 0.15); color: #ef9a9a; }
+    .type-gas { background: rgba(255, 152, 0, 0.15); color: #ffcc80; }
+    .type-ice { background: rgba(79, 195, 247, 0.15); color: #81d4fa; }
+
+    /* Planet detail sections */
+    .planet-detail {
+      scroll-margin-top: 80px; /* Offset for sticky nav */
+      margin-bottom: 4rem;
+    }
+    .planet-detail-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .planet-detail-header h2 {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      color: var(--text-primary);
+    }
+    .planet-emoji-large { font-size: 3rem; }
+  </style>
+</head>
+<body>
+
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <nav role="navigation" aria-label="Main navigation">
+    <a href="index.html" class="nav-logo" aria-label="BigPlanetarium home">Big<span>Planetarium</span></a>
+    <ul class="nav-links" role="list">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="milkyway.html">Milky Way</a></li>
+      <li><a href="planets.html" aria-current="page">Planets</a></li>
+      <li><a href="saturn.html">Saturn</a></li>
+      <li><a href="accessibility.html">Accessibility</a></li>
+    </ul>
+  </nav>
+
+  <main id="main-content">
+
+    <header class="page-header">
+      <span class="section-label">Our Solar System</span>
+      <h1>The Eight Planets</h1>
+      <p>From the scorching rocks of Mercury to the frozen winds of Neptune — our Solar System is full of wonders.</p>
+    </header>
+
+   
+    <section aria-labelledby="solar-video-heading" class="content-section">
+      <h2 id="solar-video-heading" class="section-title">Our Solar System in Motion</h2>
+      <div class="video-container">
+        <iframe
+          loading="lazy"
+          src="https://www.youtube.com/embed/libKVRa01L8"
+          title="NASA: Our Solar System — a tour of all eight planets and the Sun"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <p style="font-size:0.85rem; color:var(--text-secondary); text-align:center; margin-top:0.5rem;">
+        Video: Solar System 101 | National Geographic
+        <a href="https://www.youtube.com/watch?v=libKVRa01L8" target="_blank" rel="noopener noreferrer">View on YouTube</a>
+      </p>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- Accessible Data Table -->
+    <section aria-labelledby="table-heading">
+      <h2 id="table-heading" class="section-title">Quick Comparison</h2>
+      <p style="color:var(--text-secondary); margin-bottom:0.5rem;">
+        All eight planets compared side by side. Scroll right on mobile to see all columns.
+      </p>
+
+      <!-- 
+        Planet type filter — JS reads data-filter and shows/hides table rows.
+        aria-pressed indicates selected state for screen readers.
+      -->
+      <div id="planet-filter" role="group" aria-label="Filter planets by type" style="display:flex; gap:0.6rem; flex-wrap:wrap; margin-bottom:1rem;">
+        <button class="filter-btn active" data-filter="all" aria-pressed="true" style="background:rgba(79,195,247,0.15);border:1px solid var(--accent-blue);color:var(--accent-blue);border-radius:20px;padding:0.3rem 0.9rem;font-size:0.85rem;cursor:pointer;">All Planets</button>
+        <button class="filter-btn" data-filter="rocky" aria-pressed="false" style="background:rgba(244,67,54,0.1);border:1px solid #ef9a9a;color:#ef9a9a;border-radius:20px;padding:0.3rem 0.9rem;font-size:0.85rem;cursor:pointer;">Rocky</button>
+        <button class="filter-btn" data-filter="gas" aria-pressed="false" style="background:rgba(255,152,0,0.1);border:1px solid #ffcc80;color:#ffcc80;border-radius:20px;padding:0.3rem 0.9rem;font-size:0.85rem;cursor:pointer;">Gas Giants</button>
+        <button class="filter-btn" data-filter="ice" aria-pressed="false" style="background:rgba(79,195,247,0.1);border:1px solid #81d4fa;color:#81d4fa;border-radius:20px;padding:0.3rem 0.9rem;font-size:0.85rem;cursor:pointer;">Ice Giants</button>
+      </div>
+
+      <div class="planet-table-wrapper" role="region" aria-label="Planet comparison table" tabindex="0">
+        <!--
+          Accessible table:
+          - caption describes the table content
+          - scope="col" on headers tells screen readers which column each header applies to
+        -->
+        <table>
+          <caption>Key facts about the eight planets of our Solar System</caption>
+          <thead>
+            <tr>
+              <th scope="col">Planet</th>
+              <th scope="col">Type</th>
+              <th scope="col">Diameter (km)</th>
+              <th scope="col">Distance from Sun</th>
+              <th scope="col">Moons</th>
+              <th scope="col">Day Length</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="planet-name-cell"><span class="planet-emoji" aria-hidden="true">⚫</span>Mercury</td>
+              <td><span class="type-badge type-rocky">Rocky</span></td>
+              <td>4,879</td>
+              <td>57.9 million km</td>
+              <td>0</td>
+              <td>59 Earth days</td>
+            </tr>
+            <tr>
+              <td class="planet-name-cell"><span class="planet-emoji" aria-hidden="true">🟡</span>Venus</td>
+              <td><span class="type-badge type-rocky">Rocky</span></td>
+              <td>12,104</td>
+              <td>108.2 million km</td>
+              <td>0</td>
+              <td>243 Earth days</td>
+            </tr>
+            <tr>
+              <td class="planet-name-cell"><span class="planet-emoji" aria-hidden="true">🔵</span>Earth</td>
+              <td><span class="type-badge type-rocky">Rocky</span></td>
+              <td>12,742</td>
+              <td>149.6 million km</td>
+              <td>1</td>
+              <td>24 hours</td>
+            </tr>
+            <tr id="mars">
+              <td class="planet-name-cell"><span class="planet-emoji" aria-hidden="true">🔴</span>Mars</td>
+              <td><span class="type-badge type-rocky">Rocky</span></td>
+              <td>6,779</td>
+              <td>227.9 million km</td>
+              <td>2</td>
+              <td>24.6 hours</td>
+            </tr>
+            <tr id="jupiter">
+              <td class="planet-name-cell"><span class="planet-emoji" aria-hidden="true">🟤</span>Jupiter</td>
+              <td><span class="type-badge type-gas">Gas Giant</span></td>
+              <td>139,820</td>
+              <td>778.5 million km</td>
+              <td>95</td>
+              <td>10 hours</td>
+            </tr>
+            <tr>
+              <td class="planet-name-cell"><span class="planet-emoji" aria-hidden="true">🪐</span><a href="saturn.html" style="color:var(--accent-blue);">Saturn</a></td>
+              <td><span class="type-badge type-gas">Gas Giant</span></td>
+              <td>116,460</td>
+              <td>1.43 billion km</td>
+              <td>146</td>
+              <td>10.7 hours</td>
+            </tr>
+            <tr>
+              <td class="planet-name-cell"><span class="planet-emoji" aria-hidden="true">🔷</span>Uranus</td>
+              <td><span class="type-badge type-ice">Ice Giant</span></td>
+              <td>50,724</td>
+              <td>2.87 billion km</td>
+              <td>28</td>
+              <td>17 hours</td>
+            </tr>
+            <tr>
+              <td class="planet-name-cell"><span class="planet-emoji" aria-hidden="true">🔵</span>Neptune</td>
+              <td><span class="type-badge type-ice">Ice Giant</span></td>
+              <td>49,244</td>
+              <td>4.5 billion km</td>
+              <td>16</td>
+              <td>16 hours</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- Planet Detail Sections -->
+    <section aria-labelledby="details-heading">
+      <h2 id="details-heading" class="section-title">Planet Profiles</h2>
+      <p style="color:var(--text-secondary); margin-bottom:2rem;">A closer look at each world in our Solar System.</p>
+
+      <!-- Mars -->
+      <article class="planet-detail content-section" id="mars-detail" aria-labelledby="mars-heading">
+        <div class="planet-detail-header">
+          <span class="planet-emoji-large" aria-hidden="true">🔴</span>
+          <h2 id="mars-heading">Mars — The Red Planet</h2>
+        </div>
+        <p>
+          Mars is the fourth planet from the Sun and the most explored planet beyond Earth. 
+          Its distinctive reddish colour comes from iron oxide (rust) covering its surface. 
+          Mars has the tallest volcano in the Solar System — <span class="highlight">Olympus Mons</span> — 
+          which stands nearly three times the height of Mount Everest.
+        </p>
+        <p>
+          Scientists believe Mars once had liquid water on its surface. Today it is cold, dry, 
+          and covered in dust, but NASA's rovers continue to search for signs of ancient microbial life.
+        </p>
+        <div class="info-box">
+          <h3>Fast Facts: Mars</h3>
+          <ul>
+            <li>Average temperature: −60°C</li>
+            <li>Gravity: 38% of Earth's</li>
+            <li>Two moons: Phobos and Deimos</li>
+            <li>A Martian day (sol) is 24 hours and 37 minutes</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Jupiter -->
+      <article class="planet-detail content-section" id="jupiter-detail" aria-labelledby="jupiter-heading">
+        <div class="planet-detail-header">
+          <span class="planet-emoji-large" aria-hidden="true">🟤</span>
+          <h2 id="jupiter-heading">Jupiter — The Giant</h2>
+        </div>
+        <p>
+          Jupiter is the largest planet in our Solar System — so large that all other planets 
+          could fit inside it. It is a <span class="highlight">gas giant</span>, meaning it has 
+          no solid surface. Its atmosphere is made mostly of hydrogen and helium, with violent 
+          storms visible from space.
+        </p>
+        <p>
+          The most famous feature of Jupiter is the <span class="highlight">Great Red Spot</span> — 
+          an enormous storm that has been raging for at least 350 years. It is currently 
+          shrinking, but still larger than the entire Earth.
+        </p>
+        <div class="info-box">
+          <h3>Fast Facts: Jupiter</h3>
+          <ul>
+            <li>Mass: 318 times that of Earth</li>
+            <li>95 known moons</li>
+            <li>Wind speeds up to 620 km/h</li>
+            <li>A day on Jupiter lasts only about 10 hours</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Saturn teaser -->
+      <article class="planet-detail content-section" aria-labelledby="saturn-teaser-heading">
+        <div class="planet-detail-header">
+          <span class="planet-emoji-large" aria-hidden="true">🪐</span>
+          <h2 id="saturn-teaser-heading">Saturn — The Ringed Giant</h2>
+        </div>
+        <p>
+          Saturn is perhaps the most visually stunning planet in our Solar System. 
+          Its breathtaking rings stretch over 282,000 kilometres wide but are 
+          only about 10 metres thick in places. We have a full dedicated page for Saturn.
+        </p>
+        <a href="saturn.html" class="btn btn-primary" style="margin-top:1rem;">
+          Explore Saturn in Detail →
+        </a>
+      </article>
+
+    </section>
+
+  </main>
+
+  <footer role="contentinfo">
+    <p>
+      &copy; 2025 BigPlanetarium, Bristol. 
+      Data sourced from <a href="https://www.nasa.gov" target="_blank" rel="noopener noreferrer">NASA</a> 
+      and <a href="https://solarsystem.nasa.gov" target="_blank" rel="noopener noreferrer">NASA Solar System Exploration</a>.
+    </p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

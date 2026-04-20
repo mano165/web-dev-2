@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+  BigPlanetarium — index.html (Landing Page)
+  Description: Overview of the Milky Way galaxy and introduction 
+  to the BigPlanetarium website.
+  Accessibility: Semantic HTML5 elements used throughout, ARIA 
+  landmarks, alt text on all images, and keyboard-accessible components.
+  AI assistance was used to help structure an initial version of this page. 
+  Final code was reviewed and modified during development. -->
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BigPlanetarium — Explore the Milky Way</title>
+
+  <!-- Meta description helps in SEO -->
+  <meta name="description" content="BigPlanetarium is a Bristol-based educational planetarium. Explore the Milky Way galaxy, discover planets, and ignite your passion for space." />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- ===================== NAVIGATION ===================== -->
+
+  <nav role="navigation" aria-label="Main navigation">
+    <a href="index.html" class="nav-logo" aria-label="BigPlanetarium home">
+      Big<span>Planetarium</span>
+    </a>
+    <ul class="nav-links" role="list">
+      <li><a href="index.html" aria-current="page">Home</a></li>
+      <li><a href="milkyway.html">Milky Way</a></li>
+      <li><a href="planets.html">Planets</a></li>
+      <li><a href="saturn.html">Saturn</a></li>
+      <li><a href="accessibility.html">Accessibility</a></li>
+    </ul>
+  </nav>
+
+  <!-- ===================== MAIN CONTENT ===================== -->
+  <!-- id="main-content" is the skip-link target -->
+  <main id="main-content">
+
+    <!-- Hero Section -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <p class="hero-eyebrow" aria-hidden="true">✦ Welcome to BigPlanetarium ✦</p>
+      <h1 id="hero-heading">
+        The Universe<br />Is Waiting for You
+      </h1>
+      <p>
+        We're a Bristol-based educational planetarium passionate about space. 
+        Explore the Milky Way, discover planets, and find out why science belongs to everyone.
+      </p>
+      <div>
+        <a href="milkyway.html" class="btn btn-primary">Explore the Galaxy</a>
+        <a href="planets.html" class="btn btn-secondary">Browse Planets</a>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- About Section -->
+    <section aria-labelledby="about-heading" class="content-section">
+      <span class="section-label">Who We Are</span>
+      <h2 id="about-heading" class="section-title">Science Is For Everyone</h2>
+      <p class="section-subtitle">Our mission is to make outer space accessible, exciting, and understandable for all.</p>
+      <p>
+        At BigPlanetarium, we believe that the wonders of the universe should never feel out of reach. 
+        Whether you're a curious child, a student, a teacher, or someone who simply looks up at the 
+        night sky and wonders — this is your space to explore.
+      </p>
+      <p>
+        Our educational programmes serve schools across Bristol and the South West, and our website 
+        is designed to be a free, accessible, and engaging resource for everyone.
+      </p>
+    </section>
+
+    <hr class="divider" />
+
+    <section aria-labelledby="stats-heading">
+      <span class="section-label">By the Numbers</span>
+      <h2 id="stats-heading" class="section-title">Our Galaxy at a Glance</h2>
+
+      <ul class="stats-row" role="list" aria-label="Milky Way statistics">
+        <li class="stat-item">
+          <span class="stat-number" aria-label="100 to 400 billion">100–400bn</span>
+          <span class="stat-label">Stars in the Milky Way</span>
+        </li>
+        <li class="stat-item">
+          <span class="stat-number">8</span>
+          <span class="stat-label">Planets in our Solar System</span>
+        </li>
+        <li class="stat-item">
+          <span class="stat-number" aria-label="100,000 light years">100k ly</span>
+          <span class="stat-label">Width of the Milky Way</span>
+        </li>
+        <li class="stat-item">
+          <span class="stat-number" aria-label="13.6 billion years">13.6bn yr</span>
+          <span class="stat-label">Age of the Milky Way</span>
+        </li>
+      </ul>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- Video Section -->
+    <section aria-labelledby="video-heading" class="content-section">
+      <span class="section-label">Watch &amp; Learn</span>
+      <h2 id="video-heading" class="section-title">A Journey Through the Milky Way</h2>
+      <p class="section-subtitle">Watch this stunning NASA visualisation of our home galaxy.</p>
+
+      <!-- 
+        Accessible video embed: 
+        - title attribute describes the video for screen readers
+        - allowfullscreen enables better accessibility for some users
+      -->
+      <div class="video-container">
+        <iframe
+          loading="lazy"
+          src="https://www.youtube.com/embed/N9qZFD1NkhI"
+          title="A Journey around the Milky Way"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <p style="font-size:0.85rem; color:var(--text-secondary); text-align:center;">
+        Video: Our Milky Way Galaxy: How Big is Space?
+        <a href="https://www.youtube.com/watch?v=N9qZFD1NkhI" target="_blank" rel="noopener noreferrer">
+          View on YouTube
+        </a>
+      </p>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- Planet Cards Section -->
+    <section aria-labelledby="planets-heading">
+      <span class="section-label">Explore</span>
+      <h2 id="planets-heading" class="section-title">Discover Our Solar System</h2>
+      <p class="section-subtitle">Click on any planet to learn more about it.</p>
+
+      <!-- 
+        Cards are anchor tags — accessible as links.
+        Each has a descriptive aria-label so screen readers 
+        give full context.
+      -->
+      <div class="cards-grid">
+
+        <a href="saturn.html" class="planet-card" aria-label="Learn about Saturn, the ringed giant">
+          <div class="planet-card-visual" style="background: linear-gradient(135deg, #c8a96e, #8a6a2e);" aria-hidden="true">🪐</div>
+          <div class="planet-card-body">
+            <h3>Saturn</h3>
+            <p>The ringed giant of our Solar System, with over 140 moons and rings made of ice and rock.</p>
+            <span class="planet-card-tag">→ Explore Saturn</span>
+          </div>
+        </a>
+
+        <a href="planets.html#mars" class="planet-card" aria-label="Learn about Mars, the Red Planet">
+          <div class="planet-card-visual" style="background: linear-gradient(135deg, #c1440e, #7a2d0a);" aria-hidden="true">🔴</div>
+          <div class="planet-card-body">
+            <h3>Mars</h3>
+            <p>The Red Planet — dusty, cold, and the most explored planet beyond Earth, with signs of ancient water.</p>
+            <span class="planet-card-tag">→ Explore Mars</span>
+          </div>
+        </a>
+
+        <a href="planets.html#jupiter" class="planet-card" aria-label="Learn about Jupiter, the largest planet">
+          <div class="planet-card-visual" style="background: linear-gradient(135deg, #c88b3a, #7a5a2a);" aria-hidden="true">🌕</div>
+          <div class="planet-card-body">
+            <h3>Jupiter</h3>
+            <p>The largest planet in our Solar System, with a storm — the Great Red Spot — that has raged for centuries.</p>
+            <span class="planet-card-tag">→ Explore Jupiter</span>
+          </div>
+        </a>
+
+      </div>
+
+      <div class="text-center mt-2">
+        <a href="planets.html" class="btn btn-secondary">View All Planets →</a>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- Info Box -->
+    <section aria-labelledby="visit-heading">
+      <div class="info-box">
+        <h3 id="visit-heading">🏛️ Visit BigPlanetarium in Bristol</h3>
+        <p>
+          We host regular public shows, school workshops, and stargazing events throughout the year. 
+          Our shows are designed to be fully inclusive, with audio description available for visually 
+          impaired visitors and BSL interpretation available on request.
+        </p>
+        <p style="margin-top:0.8rem;">
+          <strong style="color:var(--accent-gold);">Address:</strong> 1 Galaxy Street, Bristol, BS1 4SP<br />
+          <strong style="color:var(--accent-gold);">Opening Hours:</strong> Tuesday–Sunday, 10am–6pm
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer role="contentinfo">
+    <p>
+      &copy; 2025 BigPlanetarium, Bristol. 
+      Educational content sourced from 
+      <a href="https://www.nasa.gov" target="_blank" rel="noopener noreferrer">NASA</a> and 
+      <a href="https://www.esa.int" target="_blank" rel="noopener noreferrer">ESA</a>.
+    </p>
+    <p style="margin-top:0.5rem; font-size:0.8rem; opacity:0.6;">
+      Website built for educational purposes. 
+    </p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

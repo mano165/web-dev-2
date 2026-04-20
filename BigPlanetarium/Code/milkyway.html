@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+  BigPlanetarium — milkyway.html
+  Description: Dedicated page about the Milky Way galaxy,
+  including facts, sections, a video, and an interactive quiz.
+  Accessibility: Semantic HTML5, ARIA attributes, high contrast,
+  keyboard-accessible quiz, screen reader friendly.
+
+  AI assistance was used to help structure an initial version of this page. 
+  Final code was reviewed and modified during development."
+-->
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Milky Way — BigPlanetarium</title>
+  <meta name="description" content="Explore the Milky Way galaxy — its structure, history, black hole, and fascinating facts. Interactive quiz included." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- ===================== NAVIGATION ===================== -->
+  <nav role="navigation" aria-label="Main navigation">
+    <a href="index.html" class="nav-logo" aria-label="BigPlanetarium home">
+      Big<span>Planetarium</span>
+    </a>
+    <ul class="nav-links" role="list">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="milkyway.html" aria-current="page">Milky Way</a></li>
+      <li><a href="planets.html">Planets</a></li>
+      <li><a href="saturn.html">Saturn</a></li>
+      <li><a href="accessibility.html">Accessibility</a></li>
+    </ul>
+  </nav>
+
+  <!-- ===================== MAIN CONTENT ===================== -->
+  <main id="main-content">
+
+    <!-- Page Header -->
+    <header class="page-header" role="banner">
+      <span class="section-label">Our Home Galaxy</span>
+      <h1>The Milky Way</h1>
+      <p>
+        A barred spiral galaxy containing our Solar System — and 
+        hundreds of billions of stars, planets, and mysteries yet to be discovered.
+      </p>
+    </header>
+
+    <!-- Stats -->
+    <section aria-labelledby="mw-stats-heading">
+      <h2 id="mw-stats-heading" class="section-title">Milky Way at a Glance</h2>
+      <ul class="stats-row" role="list" aria-label="Key facts about the Milky Way">
+        <li class="stat-item">
+          <span class="stat-number" aria-label="100 to 400 billion">~200bn</span>
+          <span class="stat-label">Stars</span>
+        </li>
+        <li class="stat-item">
+          <span class="stat-number" aria-label="100,000 light years">100k ly</span>
+          <span class="stat-label">Diameter</span>
+        </li>
+        <li class="stat-item">
+          <span class="stat-number">4</span>
+          <span class="stat-label">Spiral Arms</span>
+        </li>
+        <li class="stat-item">
+          <span class="stat-number" aria-label="13.6 billion years">13.6bn yr</span>
+          <span class="stat-label">Age</span>
+        </li>
+        <li class="stat-item">
+          <span class="stat-number" aria-label="4 million solar masses">4M M☉</span>
+          <span class="stat-label">Central Black Hole Mass</span>
+        </li>
+      </ul>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- What is the Milky Way -->
+    <section aria-labelledby="what-heading" class="content-section">
+      <span class="section-label">The Basics</span>
+      <h2 id="what-heading">What Is the Milky Way?</h2>
+      <p>
+        The Milky Way is the galaxy that contains our Solar System. It is a 
+        <span class="highlight">barred spiral galaxy</span> — meaning it has a central bar-shaped 
+        region made of stars, with several curved spiral arms extending outward like a pinwheel.
+      </p>
+      <p>
+        On a dark, clear night, you can actually see the Milky Way as a faint, milky band of light 
+        stretching across the sky. This is the galaxy's disc as seen from inside — we are looking 
+        through billions of stars at once.
+      </p>
+      <p>
+        Our Solar System is located about 26,000 light-years from the galactic centre, sitting in 
+        a minor arm called the <span class="highlight">Orion Arm</span>.
+      </p>
+    </section>
+
+    <!-- Image with accessible caption -->
+    <figure>
+      <img 
+        src="milkyway.jpg"
+        alt="A wide-angle photograph of the Milky Way arc stretching across a dark night sky above an observatory, with a laser beam pointing toward the galactic centre"
+        width="1280"
+        height="853"
+        loading="lazy"
+      />
+      <figcaption>
+        The Milky Way viewed from the European Southern Observatory (ESO) in Chile. 
+        Credit: ESO / Y. Beletsky — licensed under Creative Commons.
+      </figcaption>
+    </figure>
+
+    <hr class="divider" />
+
+    <!-- Structure Section with Accordion -->
+    <section aria-labelledby="structure-heading" class="content-section">
+      <span class="section-label">Anatomy</span>
+      <h2 id="structure-heading">The Structure of the Milky Way</h2>
+      <p>
+        The Milky Way is made up of several distinct regions. Click each section below to explore them.
+      </p>
+
+      <!-- 
+        Accordion component — JS handles open/close.
+        Each button uses aria-expanded and aria-controls 
+        for screen reader compatibility.
+      -->
+      <div class="accordion" role="list">
+
+        <div class="accordion-item" role="listitem">
+          <button 
+            class="accordion-btn" 
+            aria-expanded="false" 
+            aria-controls="panel-1"
+            id="btn-1"
+          >
+            The Galactic Core
+            <span class="accordion-icon" aria-hidden="true">▼</span>
+          </button>
+          <div class="accordion-panel" id="panel-1" role="region" aria-labelledby="btn-1">
+            <p>
+              At the very centre of the Milky Way lies the <strong>galactic bulge</strong> — a 
+              dense, roughly spherical region packed with older stars. Hidden within it is 
+              <strong>Sagittarius A*</strong> (pronounced "A-star"), a supermassive black hole 
+              with a mass approximately 4 million times that of our Sun. While it is currently 
+              relatively quiet, it occasionally flares as gas and dust fall into it.
+            </p>
+          </div>
+        </div>
+
+        <div class="accordion-item" role="listitem">
+          <button 
+            class="accordion-btn" 
+            aria-expanded="false" 
+            aria-controls="panel-2"
+            id="btn-2"
+          >
+            The Spiral Arms
+            <span class="accordion-icon" aria-hidden="true">▼</span>
+          </button>
+          <div class="accordion-panel" id="panel-2" role="region" aria-labelledby="btn-2">
+            <p>
+              The Milky Way has four main spiral arms: the <strong>Perseus Arm</strong>, the 
+              <strong>Norma Arm</strong>, the <strong>Scutum-Centaurus Arm</strong>, and the 
+              <strong>Sagittarius Arm</strong>. Our Solar System sits in a smaller structure 
+              called the Orion Arm (or Orion Spur), between the Perseus and Sagittarius arms. 
+              These arms are regions of higher star density and active star formation.
+            </p>
+          </div>
+        </div>
+
+        <div class="accordion-item" role="listitem">
+          <button 
+            class="accordion-btn" 
+            aria-expanded="false" 
+            aria-controls="panel-3"
+            id="btn-3"
+          >
+            The Galactic Disc
+            <span class="accordion-icon" aria-hidden="true">▼</span>
+          </button>
+          <div class="accordion-panel" id="panel-3" role="region" aria-labelledby="btn-3">
+            <p>
+              The disc is the flat, rotating region that contains most of the galaxy's stars, 
+              gas, and dust. It is approximately <strong>100,000 light-years wide</strong> but 
+              only about <strong>1,000 light-years thick</strong>. This thin, flat structure is 
+              what gives the Milky Way its distinctive shape when seen from outside. Most star 
+              formation happens in the disc, particularly in the spiral arms.
+            </p>
+          </div>
+        </div>
+
+        <div class="accordion-item" role="listitem">
+          <button 
+            class="accordion-btn" 
+            aria-expanded="false" 
+            aria-controls="panel-4"
+            id="btn-4"
+          >
+            The Dark Matter Halo
+            <span class="accordion-icon" aria-hidden="true">▼</span>
+          </button>
+          <div class="accordion-panel" id="panel-4" role="region" aria-labelledby="btn-4">
+            <p>
+              Surrounding the entire disc and bulge is an enormous, invisible sphere of 
+              <strong>dark matter</strong>. We cannot see it directly, but we know it's there 
+              because of its gravitational effects on the stars and gas in the galaxy. Without 
+              this dark matter halo, the galaxy's outer stars would fly apart. Dark matter makes 
+              up roughly 85% of all matter in the universe, yet we still don't fully understand what it is.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- Video Section -->
+    <section aria-labelledby="video-heading" class="content-section">
+      <span class="section-label">Watch</span>
+      <h2 id="video-heading">The Milky Way in Motion</h2>
+      <p>This video shows the structure and scale of our galaxy in stunning detail.</p>
+      <div class="video-container">
+        <iframe
+          loading="lazy"
+          src="https://www.youtube.com/embed/wEZBNsU4dMU"
+          title="NASA: The Milky Way Galaxy — structure, scale and position of our Solar System"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <p style="font-size:0.85rem; color:var(--text-secondary); text-align:center;">
+        Video: NASA — The Milky Way Galaxy.
+        <a href="https://www.youtube.com/watch?v=wEZBNsU4dMU" target="_blank" rel="noopener noreferrer">
+          View on YouTube (opens in new tab)
+        </a>
+      </p>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- Dark Matter Info Box -->
+    <section aria-labelledby="blackhole-heading" class="content-section">
+      <span class="section-label">The Big Secret</span>
+      <h2 id="blackhole-heading">Sagittarius A* — Our Supermassive Black Hole</h2>
+      <p>
+        In 2022, astronomers released the first ever image of <strong>Sagittarius A*</strong>, 
+        the supermassive black hole at the centre of our galaxy. Captured by the 
+        <span class="highlight">Event Horizon Telescope</span> — a network of radio observatories 
+        spanning the entire Earth — the image showed a glowing ring of gas and light surrounding 
+        the dark shadow of the black hole itself.
+      </p>
+
+      <div class="info-box" role="note" aria-label="Key fact about Sagittarius A*">
+        <h3>Did You Know?</h3>
+        <p>
+          Sagittarius A* is about <strong>26,000 light-years away</strong> from Earth. 
+          That means the light we see from that region left before modern humans even existed. 
+          Despite its enormous mass (4 million times the Sun), it is currently quite inactive 
+          compared to black holes at the centre of other galaxies.
+        </p>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- Interactive Quiz Section -->
+    <section aria-labelledby="quiz-heading" class="quiz-section">
+      <h2 id="quiz-heading">🔭 Test Your Knowledge: Milky Way Quiz</h2>
+      <p style="color:var(--text-secondary); margin-bottom:1.5rem;">
+        Think you know your galaxy? Answer these 5 questions to find out!
+      </p>
+
+      <!-- 
+        Quiz container — filled dynamically by script.js 
+        aria-live="polite" means screen readers will announce updates
+      -->
+      <div id="quiz-container" aria-live="polite">
+        <!-- Quiz questions are injected here by JavaScript -->
+        <p style="color:var(--text-secondary);">Loading quiz...</p>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- Navigation to other pages -->
+    <section aria-label="Explore more" class="text-center">
+      <span class="section-label">Keep Exploring</span>
+      <h2 class="section-title mt-1">Ready to Discover the Planets?</h2>
+      <p style="color:var(--text-secondary); margin-bottom:2rem;">
+        The Milky Way is home to billions of solar systems. Let's explore ours.
+      </p>
+      <a href="planets.html" class="btn btn-primary">Explore All Planets →</a>
+      <a href="saturn.html" class="btn btn-secondary" style="margin-left:1rem;">Visit Saturn →</a>
+    </section>
+
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer role="contentinfo">
+    <p>
+      &copy; 2025 BigPlanetarium, Bristol. 
+      Facts sourced from 
+      <a href="https://www.nasa.gov" target="_blank" rel="noopener noreferrer">NASA</a>, 
+      <a href="https://www.esa.int" target="_blank" rel="noopener noreferrer">ESA</a>, and 
+      <a href="https://www.space.com" target="_blank" rel="noopener noreferrer">Space.com</a>.
+    </p>
+    
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

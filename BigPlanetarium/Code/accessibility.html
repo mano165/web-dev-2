@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+  BigPlanetarium — accessibility.html
+  Description: Accessibility statement explaining the techniques 
+  used to make this website perceivable, operable, and understandable 
+  to a range of users. Meets the BigPlanetarium client brief's 
+  Additional Requirement for web accessibility.
+
+  AI assistance was used to help structure an initial version of this page. 
+  Final code was reviewed and modified during development."
+-->
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accessibility Statement — BigPlanetarium</title>
+  <meta name="description" content="BigPlanetarium's accessibility statement — how we make our website usable for everyone, including users with disabilities." />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    
+    .wcag-badge {
+      display: inline-block;
+      padding: 0.2rem 0.7rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-family: var(--font-display);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      margin-left: 0.5rem;
+      vertical-align: middle;
+    }
+    .badge-perceivable { background: rgba(79,195,247,0.15); color: var(--accent-blue); }
+    .badge-operable { background: rgba(255,213,79,0.15); color: var(--accent-gold); }
+    .badge-understandable { background: rgba(206,147,216,0.15); color: var(--accent-purple); }
+    .badge-robust { background: rgba(129,199,132,0.15); color: #a5d6a7; }
+
+    .a11y-section {
+      margin-bottom: 3rem;
+    }
+    .a11y-section h2 {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      color: var(--accent-blue);
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid rgba(79,195,247,0.15);
+    }
+    .a11y-section p, .a11y-section li {
+      color: var(--text-secondary);
+      line-height: 1.8;
+      margin-bottom: 0.6rem;
+    }
+    .a11y-section ul {
+      padding-left: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    .a11y-section li::marker {
+      color: var(--accent-blue);
+    }
+    .technique-box {
+      background: var(--bg-card);
+      border-left: 4px solid var(--accent-purple);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 1.2rem 1.5rem;
+      margin: 1.2rem 0;
+    }
+    .technique-box h3 {
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      color: var(--accent-purple);
+      margin-bottom: 0.5rem;
+    }
+    .technique-box p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+    code {
+      background: rgba(79,195,247,0.1);
+      color: var(--accent-blue);
+      padding: 0.1rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+<body>
+
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <nav role="navigation" aria-label="Main navigation">
+    <a href="index.html" class="nav-logo" aria-label="BigPlanetarium home">Big<span>Planetarium</span></a>
+    <ul class="nav-links" role="list">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="milkyway.html">Milky Way</a></li>
+      <li><a href="planets.html">Planets</a></li>
+      <li><a href="saturn.html">Saturn</a></li>
+      <li><a href="accessibility.html" aria-current="page">Accessibility</a></li>
+    </ul>
+  </nav>
+
+  <main id="main-content">
+
+    <header class="page-header">
+      <span class="section-label">Our Commitment</span>
+      <h1>Accessibility Statement</h1>
+      <p>
+        BigPlanetarium believes that space belongs to everyone. This page explains the steps 
+        we have taken to make this website usable by as many people as possible.
+      </p>
+    </header>
+
+    <!-- Conformance Statement -->
+    <section class="a11y-section" aria-labelledby="conformance-heading">
+      <h2 id="conformance-heading">Our Accessibility Standard</h2>
+      <p>
+        This website aims to conform to the 
+        <strong>Web Content Accessibility Guidelines (WCAG) 2.1 Level AA</strong>. 
+        These guidelines are organised around four core principles — a website must be:
+      </p>
+      <ul>
+        <li><strong style="color:var(--accent-blue);">Perceivable</strong> — information must be presentable in ways users can perceive</li>
+        <li><strong style="color:var(--accent-gold);">Operable</strong> — users must be able to operate the interface</li>
+        <li><strong style="color:var(--accent-purple);">Understandable</strong> — content and operation must be understandable</li>
+        <li><strong style="color:#a5d6a7;">Robust</strong> — content must be robust enough to be interpreted by assistive technologies</li>
+      </ul>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- PERCEIVABLE -->
+    <section class="a11y-section" aria-labelledby="perceivable-heading">
+      <h2 id="perceivable-heading">
+        Perceivable
+        <span class="wcag-badge badge-perceivable">WCAG 1.x</span>
+      </h2>
+
+      <div class="technique-box">
+        <h3>Text Alternatives for Images (WCAG 1.1.1)</h3>
+        <p>
+          Every <code>&lt;img&gt;</code> element on this site includes a descriptive 
+          <code>alt</code> attribute. Descriptions explain what the image shows in context — 
+          for example, the Saturn image alt text reads: 
+          <em>"A photograph of Saturn taken by NASA's Cassini spacecraft showing the planet and 
+          its rings from slightly above the equatorial plane."</em>
+          Purely decorative elements (such as the animated planet orbs) use 
+          <code>aria-hidden="true"</code> so screen readers skip them entirely.
+        </p>
+      </div>
+
+      <div class="technique-box">
+        <h3>Captions and Transcripts for Video (WCAG 1.2.2)</h3>
+        <p>
+          All embedded YouTube videos are sourced from NASA and ESA, which provide 
+          auto-generated captions on their official channels. Each video embed includes 
+          a descriptive <code>title</code> attribute, and a direct link to the YouTube 
+          page is provided below each video so users can access full caption controls.
+        </p>
+      </div>
+
+      <div class="technique-box">
+        <h3>Colour Contrast (WCAG 1.4.3)</h3>
+        <p>
+          All text colours have been chosen to meet the WCAG AA minimum contrast ratio 
+          of <strong>4.5:1</strong> for normal text and <strong>3:1</strong> for large text:
+        </p>
+        <ul style="margin-top:0.5rem;">
+          <li>Primary text (<code>#e8eaf6</code>) on dark background (<code>#05060f</code>): ~15:1 </li>
+          <li>Secondary text (<code>#b0bec5</code>) on dark background: ~7.5:1 </li>
+          <li>Gold accent (<code>#ffd54f</code>) on dark background: ~10:1 </li>
+          <li>Blue accent (<code>#4fc3f7</code>) on dark background: ~8:1 </li>
+        </ul>
+      </div>
+
+      <div class="technique-box">
+        <h3>Resize Text (WCAG 1.4.4)</h3>
+        <p>
+          All font sizes are defined in <code>rem</code> units, which respect the user's 
+          browser font-size preference. The layout uses flexible CSS (flexbox, grid, 
+          <code>clamp()</code>) so that text can be resized up to 200% without loss of 
+          content or functionality.
+        </p>
+      </div>
+
+      <div class="technique-box">
+        <h3>Reflow (WCAG 1.4.10)</h3>
+        <p>
+          The site is fully responsive. On screens as narrow as 320px, all content 
+          reflows into a single column without requiring horizontal scrolling. The 
+          planet table uses <code>overflow-x: auto</code> so users can scroll it 
+          independently without the whole page scrolling.
+        </p>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- OPERABLE -->
+    <section class="a11y-section" aria-labelledby="operable-heading">
+      <h2 id="operable-heading">
+        Operable
+        <span class="wcag-badge badge-operable">WCAG 2.x</span>
+      </h2>
+
+      <div class="technique-box">
+        <h3>Keyboard Navigation (WCAG 2.1.1)</h3>
+        <p>
+          Every interactive element on this site — navigation links, buttons, accordion 
+          panels, quiz options, and the theme toggle — is fully operable using a keyboard 
+          alone. Users can tab through all controls in a logical reading order.
+        </p>
+      </div>
+
+      <div class="technique-box">
+        <h3>Skip Navigation Link (WCAG 2.4.1)</h3>
+        <p>
+          A <em>Skip to main content</em> link is the first focusable element on every page. 
+          It is visually hidden until focused, at which point it appears in the top-left 
+          corner. This allows keyboard and screen reader users to bypass the navigation menu 
+          and jump straight to the page content.
+        </p>
+      </div>
+
+      <div class="technique-box">
+        <h3>Descriptive Page Titles (WCAG 2.4.2)</h3>
+        <p>
+          Every page has a unique, descriptive <code>&lt;title&gt;</code> element that 
+          identifies both the specific page and the site name — for example: 
+          <em>"Saturn — BigPlanetarium"</em>. This helps screen reader users quickly 
+          identify which page they are on.
+        </p>
+      </div>
+
+      <div class="technique-box">
+        <h3>Visible Focus Indicators (WCAG 2.4.7)</h3>
+        <p>
+          All focusable elements display a visible focus ring when navigated to with 
+          a keyboard. The focus style uses a <strong>3px gold outline</strong> 
+          (<code>outline: 3px solid #ffd54f</code>) with a 3px offset, providing a 
+          high-contrast indicator that is easy to see against both light and dark backgrounds.
+        </p>
+      </div>
+
+      <div class="technique-box">
+        <h3>No Seizure-Inducing Flashes (WCAG 2.3.1)</h3>
+        <p>
+          This site contains no rapidly flashing content. The only animations are slow, 
+          gentle floating effects on planet visuals (6-second cycles) and scroll-triggered 
+          fade-ins. All animations are disabled for users who have enabled 
+          <strong>prefers-reduced-motion</strong> in their operating system settings 
+          (see WCAG 2.3.3).
+        </p>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- UNDERSTANDABLE -->
+    <section class="a11y-section" aria-labelledby="understandable-heading">
+      <h2 id="understandable-heading">
+        Understandable
+        <span class="wcag-badge badge-understandable">WCAG 3.x</span>
+      </h2>
+
+      <div class="technique-box">
+        <h3>Language of Page (WCAG 3.1.1)</h3>
+        <p>
+          Every HTML page declares its language using <code>lang="en"</code> on the 
+          <code>&lt;html&gt;</code> element. This allows screen readers to use the correct 
+          language profile and pronunciation rules when reading content aloud.
+        </p>
+      </div>
+
+      <div class="technique-box">
+        <h3>Consistent Navigation (WCAG 3.2.3)</h3>
+        <p>
+          The navigation menu appears in the same position and order on every page. 
+          The current page is highlighted with an underline and the 
+          <code>aria-current="page"</code> attribute, so screen reader users always 
+          know where they are within the site.
+        </p>
+      </div>
+
+      <div class="technique-box">
+        <h3>Error Identification in the Quiz (WCAG 3.3.1)</h3>
+        <p>
+          When a user selects a wrong answer in the Milky Way quiz, the incorrect 
+          option is highlighted in red and the correct answer is shown in green. 
+          A text explanation is displayed in a <code>role="alert"</code> region 
+          with <code>aria-live="polite"</code>, ensuring screen readers announce 
+          the feedback automatically without interrupting the user.
+        </p>
+      </div>
+
+      <div class="technique-box">
+        <h3>Logical Heading Hierarchy (WCAG 1.3.1)</h3>
+        <p>
+          Each page uses a single <code>&lt;h1&gt;</code> for the page title, 
+          followed by <code>&lt;h2&gt;</code> for major sections and 
+          <code>&lt;h3&gt;</code> for subsections. This creates a logical document 
+          outline that screen reader users can navigate using heading shortcuts.
+        </p>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- ROBUST -->
+    <section class="a11y-section" aria-labelledby="robust-heading">
+      <h2 id="robust-heading">
+        Robust
+        <span class="wcag-badge badge-robust">WCAG 4.x</span>
+      </h2>
+
+      <div class="technique-box">
+        <h3>Semantic HTML (WCAG 4.1.1)</h3>
+        <p>
+          This site uses semantic HTML5 elements throughout: 
+          <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;header&gt;</code>, 
+          <code>&lt;footer&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>, 
+          and <code>&lt;figure&gt;</code>. These elements give the page meaningful structure 
+          that assistive technologies can interpret correctly, without relying solely on 
+          visual styling.
+        </p>
+      </div>
+
+      <div class="technique-box">
+        <h3>ARIA Attributes on Interactive Components (WCAG 4.1.2)</h3>
+        <p>
+          All interactive components use appropriate ARIA attributes:
+        </p>
+        <ul style="margin-top:0.5rem;">
+          <li>Accordion buttons use <code>aria-expanded</code> and <code>aria-controls</code></li>
+          <li>Accordion panels use <code>role="region"</code> and <code>aria-labelledby</code></li>
+          <li>The quiz uses <code>aria-live="polite"</code> for answer feedback</li>
+          <li>The planet filter uses <code>aria-pressed</code> on toggle buttons</li>
+          <li>Navigation uses <code>aria-current="page"</code> on the active link</li>
+          <li>The theme toggle button uses <code>aria-label</code></li>
+        </ul>
+      </div>
+
+      <div class="technique-box">
+        <h3>Status Messages (WCAG 4.1.3)</h3>
+        <p>
+          Dynamic status messages — such as quiz feedback and score updates — are placed 
+          in elements with <code>aria-live="polite"</code>. This means screen readers 
+          announce changes automatically when they occur, without moving focus away from 
+          the user's current position.
+        </p>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- Known Issues -->
+    <section class="a11y-section" aria-labelledby="issues-heading">
+      <h2 id="issues-heading">Known Limitations</h2>
+      <p>
+        While we have made every effort to meet WCAG 2.1 AA, we acknowledge the following 
+        limitations:
+      </p>
+      <ul>
+        <li>
+          <strong>YouTube captions:</strong> Auto-generated captions on embedded videos may 
+          contain errors. We link to official NASA/ESA YouTube pages where manual captions 
+          may be available.
+        </li>
+        <li>
+          <strong>Gradient text:</strong> The hero heading uses a CSS gradient applied to 
+          text. Some older assistive technologies may not fully support this technique. 
+          The text remains readable and the content is not conveyed by colour alone.
+        </li>
+        <li>
+          <strong>Animated planet visuals:</strong> The CSS-animated Saturn and planet 
+          orbs are decorative and hidden from assistive technologies using 
+          <code>aria-hidden="true"</code>. They are disabled for users with 
+          prefers-reduced-motion enabled.
+        </li>
+      </ul>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- Feedback -->
+    <section class="a11y-section" aria-labelledby="feedback-heading">
+      <h2 id="feedback-heading">Feedback</h2>
+      <p>
+        We welcome feedback on the accessibility of this website. If you experience any 
+        barriers, please contact us so we can work to fix them.
+      </p>
+      <div class="info-box">
+        <h3>Contact Us</h3>
+        <p>
+          <strong style="color:var(--accent-gold);">Email:</strong> 
+          <a href="mailto:accessibility@bigplanetarium.co.uk">accessibility@bigplanetarium.co.uk</a><br />
+          <strong style="color:var(--accent-gold);">Address:</strong> 
+          1 Galaxy Street, Bristol, BS1 4SP
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer role="contentinfo">
+    <p>
+      &copy; 2025 BigPlanetarium, Bristol. 
+      Accessibility guidelines from 
+      <a href="https://www.w3.org/WAI/WCAG21/quickref/" target="_blank" rel="noopener noreferrer">W3C WCAG 2.1</a>.
+    </p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

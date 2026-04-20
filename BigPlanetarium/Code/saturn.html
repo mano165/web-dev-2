@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+  BigPlanetarium — saturn.html
+  Description: Dedicated page for Saturn with detailed information,
+  an animated planet visual, image, video, and interactive accordion.
+  Accessibility: Semantic HTML5, ARIA roles, alt text, high contrast,
+  keyboard navigation, animated element marked as decorative.
+
+  AI assistance was used to help structure an initial version of this page. 
+  Final code was reviewed and modified during development.
+-->
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saturn — BigPlanetarium</title>
+  <meta name="description" content="Explore Saturn — the ringed giant of our Solar System. Learn about its rings, moons, storms, and the Cassini mission." />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .saturn-gold { color: var(--accent-gold); }
+
+    /* Saturn animated orb — rings achieved with box-shadow */
+    .saturn-orb {
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #f5d78e, #c8a143, #8a6520);
+      position: relative;
+      animation: float 6s ease-in-out infinite;
+      /* Simulated ring glow */
+      box-shadow:
+        0 0 0 30px rgba(200, 161, 67, 0.08),
+        0 0 0 60px rgba(200, 161, 67, 0.05),
+        0 25px 60px rgba(200, 161, 67, 0.3);
+    }
+
+    /* Ring using a pseudo-element */
+    .saturn-orb::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotateX(75deg);
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      border: 18px solid rgba(200, 161, 67, 0.45);
+      box-shadow:
+        0 0 0 8px rgba(200, 161, 67, 0.2),
+        0 0 0 18px rgba(200, 161, 67, 0.1);
+    }
+
+    /* Glow pulse */
+    .saturn-orb::after {
+      content: '';
+      position: absolute;
+      inset: -20px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(200, 161, 67, 0.15) 0%, transparent 70%);
+      animation: pulse-ring 4s ease-in-out infinite;
+    }
+
+    .moon-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .moon-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 213, 79, 0.15);
+      border-radius: var(--radius);
+      padding: 1.2rem;
+    }
+
+    .moon-card h3 {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      color: var(--accent-gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .moon-card p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <nav role="navigation" aria-label="Main navigation">
+    <a href="index.html" class="nav-logo" aria-label="BigPlanetarium home">Big<span>Planetarium</span></a>
+    <ul class="nav-links" role="list">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="milkyway.html">Milky Way</a></li>
+      <li><a href="planets.html">Planets</a></li>
+      <li><a href="saturn.html" aria-current="page">Saturn</a></li>
+      <li><a href="accessibility.html">Accessibility</a></li>
+    </ul>
+  </nav>
+
+  <main id="main-content">
+
+    <!-- Planet Hero Section -->
+    <section class="planet-hero" aria-labelledby="saturn-heading">
+
+      <!-- 
+        The animated Saturn visual is purely decorative — aria-hidden 
+        hides it from screen readers so they don't announce it 
+      -->
+      <div class="planet-visual" aria-hidden="true">
+        <div class="saturn-orb"></div>
+      </div>
+
+      <div class="planet-info">
+        <span class="section-label">Sixth Planet from the Sun</span>
+        <h1 id="saturn-heading" style="color: var(--accent-gold);">Saturn</h1>
+        <p class="tagline">"The Jewel of the Solar System"</p>
+        <p>
+          Saturn is a gas giant famous for its spectacular ring system — the largest and most 
+          visible of any planet. It is the second largest planet in our Solar System, and has 
+          more moons than any other planet.
+        </p>
+        <ul class="stats-row" style="margin-top:1.5rem;" role="list" aria-label="Saturn key stats">
+          <li class="stat-item">
+            <span class="stat-number" style="color:var(--accent-gold);">146</span>
+            <span class="stat-label">Known Moons</span>
+          </li>
+          <li class="stat-item">
+            <span class="stat-number" style="color:var(--accent-gold);">116k</span>
+            <span class="stat-label">Diameter (km)</span>
+          </li>
+          <li class="stat-item">
+            <span class="stat-number" style="color:var(--accent-gold);">29yr</span>
+            <span class="stat-label">Orbital Period</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- About Saturn -->
+    <section aria-labelledby="about-saturn" class="content-section">
+      <span class="section-label">Overview</span>
+      <h2 id="about-saturn">About Saturn</h2>
+      <p>
+        Saturn is the sixth planet from the Sun, located about 
+        <span class="highlight">1.4 billion kilometres</span> away. It is classified as a 
+        <strong>gas giant</strong> — meaning it has no solid surface. If you could somehow 
+        land on Saturn, you would simply sink through layers of gas and liquid.
+      </p>
+      <p>
+        Saturn is the least dense planet in our Solar System — it is actually less dense than 
+        water, which means that if you had an ocean big enough, Saturn would <em>float</em>. 
+        Its atmosphere is composed mostly of hydrogen (96%) and helium (3%).
+      </p>
+      <p>
+        A year on Saturn lasts about <span class="highlight">29.5 Earth years</span>, but a 
+        single day is only about <span class="highlight">10.7 hours</span> long, making it 
+        one of the fastest-spinning planets in the Solar System.
+      </p>
+    </section>
+
+    <!-- Saturn's Image -->
+    <figure>
+      <img
+        src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Saturn_during_Equinox.jpg/1280px-Saturn_during_Equinox.jpg"
+        alt="A photograph of Saturn taken by NASA's Cassini spacecraft showing the planet and its rings from slightly above the equatorial plane. The rings cast shadows across the planet's surface."
+        width="1280"
+        height="720"
+        loading="lazy"
+      />
+      <figcaption>
+        Saturn photographed by NASA's Cassini spacecraft during Saturn's equinox (2009). 
+        Credit: NASA / JPL-Caltech / Space Science Institute — public domain.
+      </figcaption>
+    </figure>
+
+    <hr class="divider" />
+
+    <!-- The Rings -->
+    <section aria-labelledby="rings-heading" class="content-section">
+      <span class="section-label">The Most Famous Feature</span>
+      <h2 id="rings-heading">Saturn's Spectacular Rings</h2>
+      <p>
+        Saturn's rings are one of the most breathtaking sights in the Solar System. They extend 
+        up to <span class="highlight">282,000 kilometres</span> from the planet — roughly the 
+        distance from Earth to the Moon — yet they are remarkably thin, only about 
+        <span class="highlight">10 metres thick</span> in places.
+      </p>
+      <p>
+        The rings are made up of <strong>billions of particles</strong> ranging from tiny grains 
+        of dust to chunks of ice and rock as large as a house. They are divided into several 
+        named sections: the A, B, C, D, E, F, and G rings, separated by gaps caused by the 
+        gravitational pull of Saturn's moons.
+      </p>
+
+      <div class="info-box" role="note" aria-label="Did you know: Saturn's rings">
+        <h3>Did You Know?</h3>
+        <p>
+          Saturn's rings are surprisingly young — they may have formed only 
+          <strong>100 to 400 million years ago</strong>, long after the dinosaurs appeared on 
+          Earth. Scientists believe they may have formed when a moon or comet was torn apart 
+          by Saturn's gravity.
+        </p>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- Moons Section -->
+    <section aria-labelledby="moons-heading" class="content-section">
+      <span class="section-label">146 Known Moons</span>
+      <h2 id="moons-heading">Saturn's Most Fascinating Moons</h2>
+      <p>
+        Saturn has more confirmed moons than any other planet in our Solar System. 
+        Here are four of the most remarkable:
+      </p>
+
+      <div class="moon-grid" role="list">
+        <article class="moon-card" role="listitem" aria-labelledby="titan-heading">
+          <h3 id="titan-heading">🌕 Titan</h3>
+          <p>
+            Saturn's largest moon and the second largest in the Solar System. Titan has a thick 
+            atmosphere and liquid methane lakes on its surface — the only world beyond Earth 
+            known to have liquid on its surface.
+          </p>
+        </article>
+        <article class="moon-card" role="listitem" aria-labelledby="enceladus-heading">
+          <h3 id="enceladus-heading">⛲ Enceladus</h3>
+          <p>
+            A small, icy moon that shoots jets of water vapour and ice into space. Beneath its 
+            frozen surface lies a liquid ocean — making it one of the best candidates in our 
+            Solar System to search for microbial life.
+          </p>
+        </article>
+        <article class="moon-card" role="listitem" aria-labelledby="mimas-heading">
+          <h3 id="mimas-heading">🌑 Mimas</h3>
+          <p>
+            Nicknamed the "Death Star moon" due to a large crater that gives it an uncanny 
+            resemblance to the Star Wars space station. Recent data suggests it may also have 
+            a hidden internal ocean.
+          </p>
+        </article>
+        <article class="moon-card" role="listitem" aria-labelledby="iapetus-heading">
+          <h3 id="iapetus-heading">🌓 Iapetus</h3>
+          <p>
+            One of the strangest moons in the Solar System — one half is pitch black and the 
+            other is brilliant white. It also has a mysterious 20-kilometre-high ridge running 
+            along its equator, giving it a walnut-like appearance.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- Cassini Mission + Video -->
+    <section aria-labelledby="cassini-heading" class="content-section">
+      <span class="section-label">The Cassini Mission</span>
+      <h2 id="cassini-heading">Humanity's Greatest Mission to Saturn</h2>
+      <p>
+        NASA's <strong>Cassini spacecraft</strong> orbited Saturn from 2004 to 2017, sending 
+        back over <span class="highlight">450,000 images</span> and transforming our 
+        understanding of the Saturnian system. It discovered geysers on Enceladus, explored 
+        Titan's atmosphere, and revealed the rings in extraordinary detail.
+      </p>
+      <p>
+        The mission ended deliberately on <strong>15 September 2017</strong>, when Cassini 
+        was directed to plunge into Saturn's atmosphere — ensuring it could not contaminate 
+        Titan or Enceladus with any Earth bacteria.
+      </p>
+
+      <div class="video-container">
+        <iframe
+          loading="lazy"
+          src="https://www.youtube.com/embed/tyMbktsAScE"
+          title="NASA Cassini's Final Images of Saturn Stunned Me"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <p style="font-size:0.85rem; color:var(--text-secondary); text-align:center; margin-top:0.5rem;">
+        Video: NASA JPL — Cassini's Grand Finale.
+        <a href="https://www.youtube.com/watch?v=tyMbktsAScE" target="_blank" rel="noopener noreferrer">
+          View on YouTube (opens in new tab)
+        </a>
+      </p>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- FAQ Accordion -->
+    <section aria-labelledby="faq-heading" class="content-section">
+      <span class="section-label">Questions &amp; Answers</span>
+      <h2 id="faq-heading">Saturn FAQ</h2>
+      <p style="color:var(--text-secondary); margin-bottom:1rem;">Common questions about the ringed planet, answered.</p>
+
+      <div class="accordion">
+
+        <div class="accordion-item">
+          <button class="accordion-btn" aria-expanded="false" aria-controls="faq-1" id="faq-btn-1">
+            Could humans ever visit Saturn?
+            <span class="accordion-icon" aria-hidden="true">▼</span>
+          </button>
+          <div class="accordion-panel" id="faq-1" role="region" aria-labelledby="faq-btn-1">
+            <p>
+              Not directly — Saturn is a gas giant with no solid surface to land on, and the 
+              immense pressure and temperature in its depths would destroy any spacecraft. However, 
+              crewed missions to its moons — particularly Titan and Enceladus — are theoretically 
+              possible in the distant future. For now, robotic missions are our best option.
+            </p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-btn" aria-expanded="false" aria-controls="faq-2" id="faq-btn-2">
+            Will Saturn's rings disappear?
+            <span class="accordion-icon" aria-hidden="true">▼</span>
+          </button>
+          <div class="accordion-panel" id="faq-2" role="region" aria-labelledby="faq-btn-2">
+            <p>
+              Yes — eventually. Saturn's rings are slowly being pulled into the planet by gravity 
+              in a process called "ring rain". Scientists estimate the rings will be completely 
+              gone in about <strong>300 million years</strong>. On a cosmic timescale, we are 
+              lucky to be alive at a time when they exist at all.
+            </p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-btn" aria-expanded="false" aria-controls="faq-3" id="faq-btn-3">
+            How was Saturn discovered?
+            <span class="accordion-icon" aria-hidden="true">▼</span>
+          </button>
+          <div class="accordion-panel" id="faq-3" role="region" aria-labelledby="faq-btn-3">
+            <p>
+              Saturn has been known since ancient times — it is visible to the naked eye and was 
+              observed by the Babylonians and ancient Greeks. The Italian astronomer 
+              <strong>Galileo Galilei</strong> first observed its rings in 1610 with a telescope, 
+              though he couldn't make out their true shape. It was <strong>Christiaan Huygens</strong> 
+              in 1659 who correctly identified them as a ring system.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- Navigation back -->
+    <section aria-label="Continue exploring" class="text-center">
+      <h2 class="section-title">Keep Exploring</h2>
+      <p style="color:var(--text-secondary); margin-bottom:2rem;">There's a whole Solar System waiting for you.</p>
+      <a href="planets.html" class="btn btn-primary">All Planets →</a>
+      <a href="milkyway.html" class="btn btn-secondary" style="margin-left:1rem;">The Milky Way →</a>
+    </section>
+
+  </main>
+
+  <footer role="contentinfo">
+    <p>
+      &copy; 2025 BigPlanetarium, Bristol. 
+      Saturn data sourced from 
+      <a href="https://solarsystem.nasa.gov/planets/saturn/overview/" target="_blank" rel="noopener noreferrer">NASA Solar System Exploration</a>.
+    </p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
